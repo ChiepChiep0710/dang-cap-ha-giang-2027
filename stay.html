@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homestay · Đẳng cấp Hà Giang 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="taskbar"><div class="wrap">
+      <a href="index.html" class="logo">🏔️ Đẳng cấp <span>Hà Giang 2027</span></a>
+      <div class="links">
+      <a href="index.html">Tổng quan</a>
+      <a href="schedule.html">Lịch trình</a>
+      <a href="nhom.html">Nhóm</a>
+      <a href="stay.html" class="on">Homestay</a>
+      <a href="info.html">Chi phí & chuẩn bị</a>
+      </div>
+    </div></nav>
+
+
+<div class="page-head wrap">
+    <div class="kicker">Lưu trú trên cung đường</div>
+    <h1>Ở lại thêm một chút.</h1>
+    <div class="sub">2 đêm: Lô Lô Chải (tối thứ 7 9/1) · Mèo Vạc/Pả Vi (tối chủ nhật 10/1) · Nhóm 6 người → cần 2–3 phòng đôi hoặc 1 phòng gia đình</div>
+  </div>
+
+<section class="wrap">
+  <h2>Ngủ giữa làng trình tường.</h2>
+  <p class="lead">Làng trình tường ngay dưới Cột cờ Lũng Cú. Đêm gần 0°C — ưu tiên chỗ có chăn ấm/nóng nước tốt. Tối thứ 7 rơi vào ngày thường nhưng vẫn nên đặt trước 1–2 tuần.</p>
+  <p class="lead">🌙 Đêm 1 · Thứ 7, 9/1 — làng Lô Lô Chải, ngay dưới Cột cờ Lũng Cú.</p>
+  <div id="night1"></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <h2>Và một đêm ở Mèo Vạc.</h2>
+  <p class="lead">Cao nguyên đá Homestay (Pả Vi) là lựa chọn số 1 của cả cung (4.8★ Google + 9.4 Booking, có ăn sáng, chủ đốt lửa sưởi).</p>
+  <p class="lead">🌙 Đêm 2 · Chủ nhật, 10/1 — thị trấn Mèo Vạc và làng Pả Vi.</p>
+  <div id="night2"></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="cols">
+    <div class="box">
+      <h4>💡 Mẹo đặt phòng cho nhóm 6</h4>
+      <ul>
+        <li>Gọi điện/Zalo trực tiếp thường nhanh hơn Booking — chủ homestay vùng cao phản hồi call tốt, và dặn trước để chuẩn bị <b>buổi ăn tối ở Lô Lô Chải</b> (làng không có nhà hàng ngoài)</li>
+        <li>Xin <b>phòng gia đình 4–6 giường</b> rẻ hơn 3 phòng đôi, ấm hơn vì ở chung</li>
+        <li>Hỏi rõ: chăn/mái sưởi, nước nóng ổn định, chỗ đỗ 6 xe máy</li>
+        <li>Chi phí tham khảo: 2 đêm × 3 phòng đôi ≈ 500k/người cả chuyến</li>
+      </ul>
+    </div>
+    <div class="box warnbox">
+      <h4>🚨 Cảnh báo đặt phòng</h4>
+      <ul class="danger">
+        <li>Đang có hơn 10 fanpage Facebook <b>GIẢ MẠO</b> homestay nổi tiếng (Vị Lư, Dong Van Cliffside House, Cực Bắc…) để lừa cọc — cảnh báo từ chính hagiang.wiki/stay</li>
+        <li>Chỉ đặt qua Booking/Trip.com hoặc số điện thoại xác thực; không chuyển khoản qua fanpage lạ</li>
+        <li>Link đặt trên trang này là link tìm kiếm/chính chủ đã kiểm tra 15/12/2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Nguồn review: Google · Booking · Trip.com (đối chiếu 15/12/2026) · cảnh báo giả mạo: hagiang.wiki/stay.<br>
+    Giá tham khảo có thể thay đổi — xác nhận khi đặt.
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script>
+function renderNight(dayNum, elId){
+  const wrap = document.getElementById(elId);
+  DAYS[dayNum].stays.forEach((s,i)=>{
+    const card = document.createElement('div');
+    card.className='stay-card';
+    const rec = i===0 ? '<span class="rec">Khuyến nghị #1</span>' : '';
+    card.innerHTML = `<h3>${s.name}${rec}</h3>
+      <div class="rate">${s.rate}</div>
+      <div class="price" style="margin:6px 0">${s.price}</div>
+      <div class="stay-links">${s.links.map(l=>`<a class="stay-link" href="${l.u}" target="_blank" rel="noopener">${l.l}</a>`).join('')}</div>`;
+    wrap.appendChild(card);
+  });
+}
+renderNight(1,'night1'); renderNight(2,'night2');
+</script>
+</body>
+</html>
