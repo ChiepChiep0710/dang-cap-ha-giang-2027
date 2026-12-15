@@ -1,0 +1,260 @@
+// Map helper — vẽ tuyến OSRM + marker đánh số + tương tác 2 chiều với danh sách điểm dừng
+// Trang chính dùng initIndexApp: tab Tổng quan / Ngày 1 / 2 / 3 — chuyển map tại chỗ, không cần trang riêng
+const OSRM = 'https://router.project-osrm.org/route/v1/driving/';
+
+function popupHtml(stop, dayNum){
+  const dir = `https://www.google.com/maps/dir/?api=1&destination=${stop.c[0]},${stop.c[1]}&travelmode=driving`;
+  const more = dayNum ? `<div class="pp-more"><a href="#" onclick="selectDay(${dayNum});return false;">→ Xem chi tiết ${DAYS[dayNum].name}</a></div>` : '';
+  return `<div class="pp"><b>${stop.name}</b>
+    <div class="pp-time">${stop.time} · ${stop.fee}</div>
+    <div class="pp-desc">${stop.desc}</div>
+    <div class="pp-actions">
+      <a href="${dir}" target="_blank" rel="noopener">🧭 Chỉ đường (Google Maps)</a>
+      <button onclick="copyCoords(${stop.c[0]},${stop.c[1]},this)">📋 Copy tọa độ</button>
+    </div>${more}</div>`;
+}
+function copyCoords(lat,lng,btn){
+  navigator.clipboard.writeText(`${lat},${lng}`).then(()=>{
+    btn.textContent='✅ Đã copy';
+    setTimeout(()=>btn.textContent='📋 Copy tọa độ',1500);
+  });
+}
+function numIcon(n,color){
+  return L.divIcon({className:'', html:`<div class="num-pin" style="background:${color}">${n}</div>`, iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-14]});
+}
+function busIcon(){
+  return L.divIcon({className:'', html:`<div class="num-pin bus-pin">🚌</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+}
+
+async function drawRoute(map, coords, color, label){
+  const cs = coords.map(c=>c[1]+','+c[0]).join(';');
+  try{
+    const r = await fetch(`${OSRM}${cs}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if(j.code==='Ok' && j.routes && j.routes[0]){
+      L.geoJSON(j.routes[0].geometry,{style:{color,weight:5,opacity:.85}})
+        .bindTooltip(label,{sticky:true}).addTo(map);
+      return true;
+    }
+    throw new Error(j.code);
+  }catch(e){
+    L.polyline(coords,{color,weight:4,opacity:.85,dashArray:'6 6'}).addTo(map).bindTooltip(label,{sticky:true});
+    return false;
+  }
+}
+
+function makeStopEntry(map, list, stop, n, color, dayNum, measure){
+  const m = L.marker(stop.c,{icon:numIcon(n,color)}).addTo(map);
+  m.bindPopup(popupHtml(stop, dayNum),{maxWidth:320});
+  const row = document.createElement('div');
+  row.className='stop-row';
+  row.innerHTML=`<span class="stop-num" style="background:${color}">${n}</span>
+    <span class="stop-body"><b>${stop.name}</b><small>${stop.time} · ${stop.fee}</small></span>
+    <button class="measure-btn" title="Chọn điểm để đo khoảng cách">📏</button>`;
+  row.addEventListener('click',(e)=>{
+    if(e.target.classList.contains('measure-btn')) return;
+    list.querySelectorAll('.stop-row').forEach(r=>r.classList.remove('active'));
+    row.classList.add('active');
+    map.flyTo(stop.c, 13, {duration:.8});
+    m.openPopup();
+  });
+  m.on('click',()=>{
+    if(window.__measureMode){ measure({name:stop.name, c:stop.c}); return; }
+    list.querySelectorAll('.stop-row').forEach(r=>r.classList.remove('active'));
+    row.classList.add('active');
+    row.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  if(measure){
+    row.querySelector('.measure-btn').addEventListener('click',()=>measure({name:stop.name, c:stop.c}, row));
+  }
+  list.appendChild(row);
+  return m;
+}
+
+function clearMap(map){
+  map.eachLayer(l=>{ if(!(l instanceof L.TileLayer) && !l.__keep) map.removeLayer(l); });
+}
+
+function stayTitlesFor(n){ return n===1 ? '🏡 Ở đêm 1 — Lô Lô Chải (chọn 1)' : '🏡 Ở đêm 2 — Mèo Vạc / Pả Vi (chọn 1)'; }
+
+function renderDayPanel(dayNum){
+  const p = document.getElementById('dayPanel');
+  const wrap = document.getElementById('dayPanelWrap');
+  if(!dayNum){ wrap.style.display='none'; return; }
+  const d = DAYS[dayNum];
+  wrap.style.display='';
+  document.getElementById('dp-title').textContent = `${d.name} — ${d.title}`;
+  document.getElementById('dp-km').textContent = `~${d.km}km`;
+  document.getElementById('dp-color').style.background = d.color;
+  document.getElementById('dp-constraint').textContent = d.constraint;
+  document.getElementById('dp-cut').textContent = d.cut;
+  const stayBox = document.getElementById('dp-stay');
+  stayBox.style.display='';
+  if(d.stays.length){
+    stayBox.querySelector('h4').textContent = stayTitlesFor(dayNum);
+    stayBox.querySelector('ul').innerHTML = d.stays.map(s=>
+      `<li><span class="stay-name">${s.name}</span> — <span class="rate">${s.rate}</span><br>
+       <span class="price">${s.price}</span>
+       <div class="stay-links">${s.links.map(l=>`<a class="stay-link" href="${l.u}" target="_blank" rel="noopener">${l.l}</a>`).join('')}</div></li>`).join('');
+  } else {
+    stayBox.querySelector('h4').textContent = '🏍️ Thuê xe máy — bảng giá theo hagiang.wiki/costs';
+    stayBox.querySelector('ul').innerHTML = `
+      <li><b>Vision / Future 125 / PG-1</b> — <span class="rate">300k/ngày → khuyến nghị</span></li>
+      <li><b>XR150</b> — <span class="rate">550k/ngày → an toàn nhất cho tháng 1</span></li>
+      <li>Wave/Blade 180k/ngày — quá yếu cho nhóm 6 đi đèo</li>
+      <li>Xăng ~150k/xe/ngày (đèo hao hơn) · gửi balo miễn phí tại shop</li>
+      <li>Giá theo bảng hagiang.wiki/costs — cần GPLX A1/A2 gốc</li>`;
+  }
+  document.getElementById('dp-warn').innerHTML = d.warnings.map(w=>`<li>${w}</li>`).join('');
+}
+
+// Trang chính: tab Tổng quan / Ngày 1 / 2 / 3 — chuyển map tại chỗ
+async function initIndexApp(mapId, listId, noteId){
+  const map = L.map(mapId).setView([23.1,105.2], 9);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+  const list = document.getElementById(listId);
+
+  // ---- Đo km: chọn A/B trên bản đồ HOẶC qua nút 📏 trong danh sách ----
+  const sel = {a:null, b:null};
+  const kmBar = document.getElementById('kmBar');
+  const measureLayer = L.layerGroup().addTo(map);
+  measureLayer.__keep = true; // không bị clearMap gỡ khi chuyển ngày
+  window.__measureMode = false;
+  function paintSel(){
+    list.querySelectorAll('.stop-row').forEach(r=>r.classList.remove('sel-a','sel-b'));
+    if(sel.a?.row) sel.a.row.classList.add('sel-a');
+    if(sel.b?.row) sel.b.row.classList.add('sel-b');
+  }
+  function kmText(){
+    if(!sel.a && !sel.b) return window.__measureMode
+      ? '<span class="pick">📏 Chế độ đo đang bật — bấm 2 điểm trên bản đồ (hoặc 2 marker điểm dừng)</span>'
+      : '<span class="pick">📏 Bấm nút 📏 trên bản đồ hoặc bên cạnh 2 điểm dừng để tính km</span>';
+    const a = sel.a? `<b style="color:var(--day3)">A: ${sel.a.name}</b>` : '<span class="pick">A: …</span>';
+    const b = sel.b? `<b style="color:var(--day2)">B: ${sel.b.name}</b>` : '<span class="pick">B: …</span>';
+    return `${a} → ${b}`;
+  }
+  function renderKmBar(){ kmBar.innerHTML = kmText(); }
+  function pinIcon(letter,color){
+    return L.divIcon({className:'', html:`<div class="num-pin" style="background:${color}">${letter}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
+  }
+  function resetMeasure(keepBar){
+    sel.a=null; sel.b=null;
+    measureLayer.clearLayers();
+    paintSel();
+    if(!keepBar) renderKmBar();
+  }
+  async function measure(stop, row){
+    if(sel.a && sel.b) resetMeasure(true);
+    const slot = !sel.a ? 'a' : (!sel.b ? 'b' : null);
+    if(!slot) return;
+    sel[slot] = {name: stop.name, c: stop.c, row};
+    // ghim A/B lên bản đồ
+    if(!map.hasLayer(measureLayer)) measureLayer.addTo(map);
+    measureLayer.clearLayers();
+    if(sel.a) L.marker(sel.a.c,{icon:pinIcon('A',getComputedStyle(document.documentElement).getPropertyValue('--day3').trim()||'#3B6EA5')}).addTo(measureLayer);
+    if(sel.b) L.marker(sel.b.c,{icon:pinIcon('B',getComputedStyle(document.documentElement).getPropertyValue('--day2').trim()||'#2F7D4F')}).addTo(measureLayer);
+    renderKmBar(); paintSel();
+    if(!(sel.a && sel.b)) return;
+    kmBar.innerHTML = kmText() + ' <span class="pick">⏳ đang đo…</span>';
+    try{
+      const cs = [sel.a.c, sel.b.c].map(c=>c[1]+','+c[0]).join(';');
+      const r = await fetch(`${OSRM}${cs}?overview=full&geometries=geojson`);
+      const j = await r.json();
+      if(!(j.code==='Ok' && j.routes?.[0])) throw new Error(j.code);
+      const route = j.routes[0];
+      const km = (route.distance/1000).toFixed(1);
+      const min = Math.round(route.duration/60);
+      const h = Math.floor(min/60), mm = min%60;
+      const dur = h? `${h}h${String(mm).padStart(2,'0')}` : `${mm} phút`;
+      // vẽ đường đo
+      L.geoJSON(route.geometry,{style:{color:'#9333ea',weight:4,opacity:.9,dashArray:'8 6'}}).addTo(measureLayer);
+      // popup số km ngay giữa tuyến trên bản đồ
+      const coords = route.geometry.coordinates;
+      const mid = coords[Math.floor(coords.length/2)]; // [lng,lat]
+      const kmIcon = L.divIcon({className:'', html:`<div class="km-badge">🛣️ ${km} km · ~${dur}</div>`, iconSize:[10,10], iconAnchor:[0,0]});
+      const kmMarker = L.marker([mid[1],mid[0]],{icon:kmIcon}).addTo(measureLayer);
+      kmMarker.bindPopup(`<b>🛣️ ${km} km</b><br><span style="color:#666">${sel.a.name} → ${sel.b.name}<br>Xe máy ~${dur} (OSRM)</span>`).openPopup();
+      kmBar.innerHTML = kmText() + ` <span class="res">🛣️ ${km} km · xe máy ~${dur}</span>`;
+    }catch(e){
+      kmBar.innerHTML = kmText() + ' <span class="res" style="color:var(--warn)">⚠️ Không đo được đường đi (OSRM lỗi)</span>';
+    }
+    kmBar.insertAdjacentHTML('beforeend','<button id="kmReset">✕ Xóa</button>');
+    document.getElementById('kmReset').onclick = ()=>resetMeasure(false);
+  }
+  renderKmBar();
+
+  // nút bật/tắt chế độ đo trên bản đồ
+  const MeasureControl = L.Control.extend({
+    onAdd(){
+      const div = L.DomUtil.create('div','measure-ctl');
+      const btn = L.DomUtil.create('button','measure-toggle',div);
+      btn.innerHTML = '📏 Đo khoảng cách';
+      btn.onclick = ()=>{
+        window.__measureMode = !window.__measureMode;
+        btn.classList.toggle('on', window.__measureMode);
+        btn.innerHTML = window.__measureMode ? '📏 Đang đo — bấm 2 điểm' : '📏 Đo khoảng cách';
+        document.getElementById(mapId).classList.toggle('measuring', window.__measureMode);
+        renderKmBar();
+        if(!window.__measureMode) resetMeasure(false);
+      };
+      L.DomEvent.disableClickPropagation(div);
+      return div;
+    }
+  });
+  map.addControl(new MeasureControl({position:'topleft'}));
+  map.on('click', e=>{
+    if(!window.__measureMode) return;
+    measure({name:`Điểm trên map (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`, c:[e.latlng.lat, e.latlng.lng]});
+  });
+
+  async function showDay(n){
+    resetMeasure(false); clearMap(map);
+    const d = DAYS[n];
+    list.innerHTML='';
+    d.stops.forEach((s,i)=>makeStopEntry(map, list, s, i+1, d.color, n, measure));
+    const ok = await drawRoute(map, d.stops.map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+    document.getElementById(noteId).textContent = ok
+      ? `✅ ${d.name} · ~${d.km}km · đường xế thực tế (OSRM/OpenStreetMap) — bấm điểm dừng để xem giờ, vé cửa và chỉ đường`
+      : '⚠️ Không lấy được đường thật — đang hiển thị đường nối minh họa';
+    map.fitBounds(L.latLngBounds(d.stops.map(s=>s.c)).pad(0.15));
+    renderDayPanel(n);
+  }
+
+  async function showOverview(){
+    resetMeasure(false); clearMap(map);
+    list.innerHTML='';
+    for(const n of [1,2,3]){
+      const d = DAYS[n];
+      d.stops.forEach((s,i)=>{
+        makeStopEntry(map, list, {...s, name:`[N${n}] ${s.name}`}, i+1, d.color, n, measure);
+      });
+      await drawRoute(map, d.stops.map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+    }
+    BUS.forEach(b=>{
+      L.marker(b.c,{icon:busIcon()}).addTo(map).bindPopup(popupHtml(b, null),{maxWidth:320});
+    });
+    const all = [].concat(...[1,2,3].map(n=>DAYS[n].stops.map(s=>s.c)));
+    map.fitBounds(L.latLngBounds(all).pad(0.08));
+    document.getElementById(noteId).textContent = '✅ Tổng quan cả 3 ngày (~433km) — chọn một ngày phía trên để xem tuyến riêng và danh sách điểm dừng';
+    renderDayPanel(null);
+  }
+
+  window.selectDay = function(n){
+    document.querySelectorAll('.day-tab').forEach(b=>b.classList.toggle('on', +b.dataset.day===n));
+    history.replaceState(null,'',n?`#day${n}`:'#');
+    return n ? showDay(n) : showOverview();
+  };
+
+  const tabs = document.getElementById('dayTabs');
+  [['ov','🗓️ Tổng quan'],[1,'1 · 9/1'],[2,'2 · 10/1'],[3,'3 · 11/1']].forEach(([k,label])=>{
+    const b = document.createElement('button');
+    b.className='day-tab'; b.dataset.day=k; b.textContent=label;
+    b.addEventListener('click',()=>window.selectDay(k==='ov'?0:k));
+    tabs.appendChild(b);
+  });
+
+  setTimeout(()=>map.invalidateSize(),300);
+  const h = parseInt((location.hash||'').replace('#day',''),10);
+  await window.selectDay([1,2,3].includes(h)?h:0);
+  return map;
+}
