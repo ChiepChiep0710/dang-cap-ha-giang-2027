@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhóm · Đẳng cấp Hà Giang 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="taskbar"><div class="wrap">
+      <a href="index.html" class="logo">🏔️ Đẳng cấp <span>Hà Giang 2027</span></a>
+      <div class="links">
+      <a href="index.html">Tổng quan</a>
+      <a href="schedule.html">Lịch trình</a>
+      <a href="nhom.html" class="on">Nhóm</a>
+      <a href="stay.html">Homestay</a>
+      <a href="info.html">Chi phí & chuẩn bị</a>
+      </div>
+    </div></nav>
+
+<div class="page-head wrap">
+    <div class="kicker">Cùng đi · cùng chia</div>
+    <h1>Sáu người, sáu chiếc xe.</h1>
+    <div class="sub">Điểm danh đoàn, rồi thử vận may xem ai chở ai.</div>
+  </div>
+<section class="wrap">
+  <div class="seat-box" style="margin-top:0">
+    <h3>🪑 Điểm danh nhóm 6 — bấm vào tên để sửa</h3>
+    <div class="seats" id="seats"></div>
+    <button class="roll-btn" id="rollBtn">🎲 Chia xe cho cả nhóm</button>
+    <div class="bike-assign" id="bikeAssign"></div>
+  </div>
+  <div class="cols" style="margin-top:26px">
+    <div class="box">
+      <h4>🏍️ Chia xe — vài nguyên tắc</h4>
+      <ul>
+        <li>Xe yếu (Wave 110) đừng chở balo nặng lên đèo — nếu có, cho đi cặp với XR150</li>
+        <li>Người chưa quen đường núi nên đi giữa đoàn, không đi chốt đầu/cuối</li>
+        <li>Đi theo cụm 3 + 3, mỗi cụm một người biết đường làm phó</li>
+        <li>Tên chia xe chỉ là vui — ngày đi ai mệt thì đổi xe, không ai cấm</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>📞 Kết nối trong đoàn</h4>
+      <ul>
+        <li>Cả nhóm cài chung bản đồ offline (Google Maps/Maps.me) trước khi lên cao nguyên — sóng yếu</li>
+        <li>Họp nhóm Zalo, gửi vị trí khi dừng; hẹn giờ dừng lại mỗi 45–60 phút</li>
+        <li>Ai đi trễ báo trước — đoàn không chờ trên đèo, chờ ở thị trấn</li>
+        <li>Tên sửa ở trên lưu trên máy này — ai truy cập trang của mình sẽ thấy tên của họ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    Nguồn: <a href="https://hagiang.wiki/" target="_blank">hagiang.wiki</a> (tours · costs · stay · eat · plan, đối chiếu 15/12/2026) · lịch xe: Vexere/redBus/bushagiang.com.<br>
+    Cung tròn, bạn thân, đi chậm thôi. · Hà Giang 8–12/1/2027
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script>
+const LS_KEY='hg_members_v1';
+let members = JSON.parse(localStorage.getItem(LS_KEY) || 'null') || [...MEMBERS];
+function saveMembers(){ localStorage.setItem(LS_KEY, JSON.stringify(members)); }
+function renderSeats(){
+  const el = document.getElementById('seats'); el.innerHTML='';
+  members.forEach((m,i)=>{
+    const s = document.createElement('div');
+    s.className = 'seat' + (m? '' : ' empty');
+    s.innerHTML = `<span class="n">chỗ ${i+1}</span><span class="nm">${m || '❓ Chưa biết'}</span>`;
+    s.title = 'Bấm để đổi tên';
+    s.onclick = ()=>{
+      const name = prompt('Tên người ngồi chỗ ' + (i+1) + ':', m || '');
+      if(name === null) return;
+      members[i] = name.trim() || null;
+      saveMembers(); renderSeats();
+    };
+    el.appendChild(s);
+  });
+}
+renderSeats();
+document.getElementById('rollBtn').onclick = ()=>{
+  const arr = [...members];
+  for(let i=arr.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  document.getElementById('bikeAssign').innerHTML =
+    arr.map((m,i)=>`🏍️ <b>Xe ${i+1}:</b> ${m || '❓'}`).join(' &nbsp;·&nbsp; ');
+};
+</script>
+</body>
+</html>
