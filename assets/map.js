@@ -101,9 +101,9 @@ function renderDayPanel(dayNum){
     stayBox.querySelector('ul').innerHTML = `
       <li><b>Vision / Future 125 / PG-1</b> — <span class="rate">300k/ngày → khuyến nghị</span></li>
       <li><b>XR150</b> — <span class="rate">550k/ngày → an toàn nhất cho tháng 1</span></li>
-      <li>Wave/Blade 180k/ngày — quá yếu cho nhóm 6 đi đèo</li>
-      <li>Xăng ~150k/xe/ngày (đèo hao hơn) · gửi balo miễn phí tại shop</li>
-      <li>Giá theo bảng hagiang.wiki/costs — cần GPLX A1/A2 gốc</li>`;
+      <li>Wave/Blade 180k/ngày — chở 2 người + balo lên đèo là quá tải</li>
+      <li>Nhóm 6 người → thuê 3 xe (2 người/xe) · gửi balo miễn phí tại shop</li>
+      <li>Xăng ~150k/xe/ngày (đèo hao hơn) · giá theo bảng hagiang.wiki/costs — cần GPLX A1/A2 gốc</li>`;
   }
   document.getElementById('dp-warn').innerHTML = d.warnings.map(w=>`<li>${w}</li>`).join('');
 }
