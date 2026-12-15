@@ -21,23 +21,23 @@
 
 <div class="page-head wrap">
     <div class="kicker">Cùng đi · cùng chia</div>
-    <h1>Sáu người, sáu chiếc xe.</h1>
+    <h1>Sáu người, ba chiếc xe.</h1>
     <div class="sub">Điểm danh đoàn, rồi thử vận may xem ai chở ai.</div>
   </div>
 <section class="wrap">
   <div class="seat-box" style="margin-top:0">
     <h3>🪑 Điểm danh nhóm 6 — bấm vào tên để sửa</h3>
     <div class="seats" id="seats"></div>
-    <button class="roll-btn" id="rollBtn">🎲 Chia xe cho cả nhóm</button>
+    <button class="roll-btn" id="rollBtn">🎲 Chia 3 xe × 2 người</button>
     <div class="bike-assign" id="bikeAssign"></div>
   </div>
   <div class="cols" style="margin-top:26px">
     <div class="box">
       <h4>🏍️ Chia xe — vài nguyên tắc</h4>
       <ul>
-        <li>Xe yếu (Wave 110) đừng chở balo nặng lên đèo — nếu có, cho đi cặp với XR150</li>
+        <li>2 người/xe: người ngồi sau cầm balo, chụp ảnh và trả phí gửi xe — người trước chỉ tập trung lái</li>
         <li>Người chưa quen đường núi nên đi giữa đoàn, không đi chốt đầu/cuối</li>
-        <li>Đi theo cụm 3 + 3, mỗi cụm một người biết đường làm phó</li>
+        <li>3 xe đi theo cụm, xe không có người quen đường đi giữa, không chốt đầu/cuối</li>
         <li>Tên chia xe chỉ là vui — ngày đi ai mệt thì đổi xe, không ai cấm</li>
       </ul>
     </div>
@@ -83,8 +83,10 @@ renderSeats();
 document.getElementById('rollBtn').onclick = ()=>{
   const arr = [...members];
   for(let i=arr.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  const pairs = [[],[],[]];
+  arr.forEach((m,i)=>pairs[Math.floor(i/2)].push(m || '❓'));
   document.getElementById('bikeAssign').innerHTML =
-    arr.map((m,i)=>`🏍️ <b>Xe ${i+1}:</b> ${m || '❓'}`).join(' &nbsp;·&nbsp; ');
+    pairs.map((p,i)=>`🏍️ <b>Xe ${i+1}:</b> ${p.join(' + ')}`).join(' &nbsp;·&nbsp; ');
 };
 </script>
 </body>
