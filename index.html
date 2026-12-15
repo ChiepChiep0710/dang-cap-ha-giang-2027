@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đẳng cấp Hà Giang 2027 · Nhóm 6 người · Xe máy</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<nav class="taskbar"><div class="wrap">
+      <a href="index.html" class="logo">🏔️ Đẳng cấp <span>Hà Giang 2027</span></a>
+      <div class="links">
+      <a href="index.html" class="on">Tổng quan</a>
+      <a href="schedule.html">Lịch trình</a>
+      <a href="nhom.html">Nhóm</a>
+      <a href="stay.html">Homestay</a>
+      <a href="info.html">Chi phí & chuẩn bị</a>
+      </div>
+    </div></nav>
+
+<section class="wrap" id="ban-do" style="padding-top:26px">
+  <div class="kicker">Trải nghiệm · bản đồ tương tác</div>
+  <h2>Chọn ngày muốn chạy.</h2>
+  <p class="lead">Bấm một ngày, map vẽ lại tuyến riêng. Bấm vào từng điểm dừng để nghe câu chuyện của nó — giờ đến, vé cửa, quán ăn ngon gần đó, và đường chỉ dẫn.</p>
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="km-bar" id="kmBar"></div>
+  <div class="map-grid">
+    <div class="map-col">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="dot" style="background:var(--day1)"></i> Ngày 1 (~173km)</span>
+        <span><i class="dot" style="background:var(--day2)"></i> Ngày 2 (~113km)</span>
+        <span><i class="dot" style="background:var(--day3)"></i> Ngày 3 (~147km)</span>
+        <span><i class="dot" style="background:#c084fc"></i> Bến xe / xe đêm</span>
+      </div>
+      <div class="map-note" id="map-note"></div>
+    </div>
+    <div class="stop-list" id="stopList"></div>
+  </div>
+
+  <div id="dayPanelWrap" style="display:none;margin-top:22px">
+    <div class="day" id="dayPanel">
+      <h3><i class="dot" id="dp-color" style="display:inline-block;margin-right:8px"></i><span id="dp-title"></span> <span class="tag t1" id="dp-km"></span></h3>
+      <div class="meta" id="dp-constraint" style="margin:10px 0"></div>
+      <div class="cols">
+        <div class="box" id="dp-stay"><h4></h4><ul></ul></div>
+        <div class="box warnbox"><h4>⚠️ Lưu ý</h4><ul id="dp-warn"></ul></div>
+      </div>
+      <div class="cut" id="dp-cut"></div>
+    </div>
+  </div>
+
+  <div class="map-note" style="margin-top:14px">⚠️ Đoạn Mậu Duệ → Du Già là đường xấu (wiki cảnh báo) — lịch trình chủ động về theo Yên Minh → Quản Bạ. Bản đồ cần internet.</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Nguồn: <a href="https://hagiang.wiki/" target="_blank">hagiang.wiki</a> (tours · costs · stay · eat · plan, đối chiếu 15/12/2026) · lịch xe: Vexere/redBus/bushagiang.com · review: Google/Booking/Trip.com.<br>
+    Cung tròn, bạn thân, đi chậm thôi. · Hà Giang 8–12/1/2027 · Nhóm 6 người, xe máy.
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/map.js"></script>
+<script>initIndexApp('map','stopList','map-note');</script>
+</body>
+</html>
