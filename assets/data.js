@@ -56,10 +56,10 @@ const DAYS = {
   },
   2: {
     name: "Ngày 2 · Chủ nhật, 10/1",
-    title: "Lô Lô Chải (sáng thong thả) → Cột cờ → trưa sông Nho Quế → Mèo Vạc",
-    km: 62, color: "#2F7D4F",
-    constraint: "⚠️ Sáng tự do ở Lô Lô đến 8:30. Ràng buộc: xuống bến thuyền trước 12:00 (dừng mai anh đào ở đồn Biên phòng Lũng Cú trên đường). Ngày chỉ ~70km — nhẹ nhất chuyến.",
-    cut: "✂️ Ngày 62km rất khó trễ. Nếu vẫn trễ: rút thuyền còn 30–45 phút, bỏ trưa trên sông, về Mèo Vạc nghỉ sớm.",
+    title: "Lô Lô Chải → Cột cờ → mai anh đào → Hảo Sá → trưa sông Nho Quế → Mèo Vạc",
+    km: 102, color: "#2F7D4F",
+    constraint: "⚠️ Sáng tự do ở Lô Lô đến 8:30. Điểm nặng nhất ngày: đường vào Hảo Sá (xấu, hỏi người dẫn trước). Xuống thuyền 13:30 — trưa trên sông 14:30–16:00. Ngày ~102km.",
+    cut: "✂️ Nếu trễ: rút Hảo Sá còn 45 phút (đường vào khó nhất) → rút thuyền còn 30–45 phút → về Mèo Vạc nghỉ sớm. Không bao giờ chạy sông Nho Quế–Mèo Vạc sau 17:30.",
     stays: [
       {name:"Cao nguyên đá Homestay (Pả Vi)", rate:"4.8★ Google (263 review) + 9.4 Booking", price:"~300–450k/phòng · có ăn sáng · chủ đốt lửa sưởi cho khách lạnh · nhà hàng riêng (lợn cày, gà đồi, cá sông) → khuyến nghị #1",
        links:[
@@ -81,35 +81,38 @@ const DAYS = {
        ]}
     ],
     warnings: [
+      "Đường vào Hảo Sá xấu và hẹp — 3 xe đi sát nhau, người quen đường đi đầu; xin lỗi dừng nhường xe ngược",
       "Trưa trên sông không uống rượu bia rồi lái chiều — 3 xe đi cụm",
-      "Thuyền + trưa sông nên gọi đặt bàn trước (víp giờ 11:00–14:00 là đẹp nhất)",
-      "Chiều rảnh: nghỉ sớm ở Pả Vi để ngày 3 dài (165km) đỡ mệt"
+      "Thuyền giờ chiều vắng hơn — vẫn gọi đặt bàn trước khi rời Lô Lô sáng sớm"
     ],
     stops: [
       { c:[23.364369,105.3098405], name:"🏡 Lô Lô Chải — buổi sáng thong thả", time:"06:30–08:30", fee:"—",
         desc:"Ăn sáng tại homestay, đi bộ làng lúc sương sớm đẹp nhất: nhà trình tường, nghề dệt vải lanh, vẽ ong sáp (xin phép trước khi chụp). 8:30 trả phòng, xuất phát." },
       { c:[23.3637,105.3162], name:"Cột cờ Lũng Cú", time:"08:35–09:25", fee:"Vé 40k",
         desc:"Cách làng 900m — lên ngắm rồi mới đi, không mất đường nào." },
-      { c:[23.3622,105.3139], name:"🌸 Đồn Biên phòng Lũng Cú — mai anh đào", time:"09:30–10:15", fee:"Miễn phí (xin phép đồn)",
+      { c:[23.3622,105.3139], name:"🌸 Đồn Biên phòng Lũng Cú — mai anh đào", time:"09:25–10:10", fee:"Miễn phí (xin phép đồn)",
         dirQuery:"%C4%90%E1%BB%93n%20Bi%C3%AAn%20ph%C3%B2ng%20L%C5%A9ng%20C%C3%BA",
         desc:"Cách Cột cờ 330m xuống chân núi — hàng mai anh đào trước sân đồn là điểm 'sốt' nhất Hà Giang đầu năm (mùa nở T12–T3, đầu T1 có thể mới nhú nở). Xin phép cán bộ đồn trước khi vào chụp. (≈ vị trí chân núi Rồng — bấm Chỉ đường để tới đúng đồn)." },
-      { c:[23.224042596324992,105.44184691914741], name:"⛵ Bến thuyền hẻm Tu Sản + ăn trưa trên sông Nho Quế", time:"11:45–14:30", fee:"Vé thuyền 150k · ĐẶT TRƯỚC",
-        desc:"~1h30 chạy qua Đồng Văn, qua đèo Mã Pí Lèng xuống sông. Đi thuyền ~1h rồi trưa cá sông tại quán trên bến — bữa đẹp nhất chuyến." },
-      { c:[23.163847,105.408989], name:"🏡 Mèo Vạc — NGỦ ĐÊM 2, nghỉ sớm", time:"16:00", fee:"~300–450k/phòng",
-        desc:"Cao nguyên đá Homestay (Pả Vi) / Tuấn Hưng / Pả Vi. Chiều rảnh: Dốc chữ M (~30km) hoặc làng Pả Vi, café — không bắt buộc." }
+      { c:null, noPin:true, name:"🏘️ Làng Hảo Sá / Sảo Há — 'làng địa ngục'", time:"10:45–12:00", fee:"—",
+        dirQuery:"S%E1%BA%A3o%20H%C3%A1%20V%E1%BA%A7n%20Ch%E1%BA%A3i%20H%C3%A0%20Giang",
+        desc:"ĐÃ CHỐT — làng người Mông ở xã Vần Chải, bối cảnh phim 'Tết ở làng địa ngục', vào từ Đồng Văn ~20km (đi và về ~40km). Đường vào khó: hỏi chủ homestay Lô Lô/người dẫn tối 9/1 trước khi đi, chạy chậm. Đổi lại trưa trên sông muộn hơn ~1 tiếng." },
+      { c:[23.224042596324992,105.44184691914741], name:"⛵ Bến thuyền hẻm Tu Sản + ăn trưa trên sông Nho Quế", time:"13:30–16:00", fee:"Vé thuyền 150k · ĐẶT TRƯỚC",
+        desc:"Rời Hảo Sá 12:00, qua đỉnh đèo Mã Pí Lèng ~12:30–13:00 (nắng gần trưa — chụp vài tấm). Thuyền ~1h rồi trưa cá sông tại quán trên bến." },
+      { c:[23.163847,105.408989], name:"🏡 Mèo Vạc — NGỦ ĐÊM 2", time:"16:45", fee:"~300–450k/phòng",
+        desc:"Cao nguyên đá Homestay (Pả Vi) / Tuấn Hưng / Pả Vi. Tối: Adventure Restaurant · Đông Bắc (0828 128 222) · Dũng Hải (0987 524 182). Nghỉ sớm — mai ngày dài." }
     ]
   },
   3: {
     name: "Ngày 3 · Thứ 2, 11/1",
-    title: "Mèo Vạc → Mã Pí Lèng Panorama → Hảo Sá → Yên Minh → Km0",
-    km: 205, color: "#3B6EA5",
-    constraint: "⚠️ Ngày dài nhất hiện tại (~205km gồm cả Hảo Sá) — toàn đường nhựa lớn trừ đường vào Hảo Sá. Km0 trước 17:30. Có sương mù/băng → dời giờ sau 9h.",
-    cut: "✂️ Nếu trễ: Hảo Sá là điểm đầu tiên phải bỏ (đường vào khó) → Panorama dừng 15 phút thay vì 45 → bỏ Quản Bạ. Tuyệt đối không chạy đèo sau 17:30.",
+    title: "Mèo Vạc → Mã Pí Lèng Panorama → Yên Minh → Km0",
+    km: 165, color: "#3B6EA5",
+    constraint: "⚠️ Ngày ~165km, toàn đường nhựa lớn (đèo Mã Pí Lèng đã quen từ hôm qua). Km0 trước 17:30. Có sương mù/băng → dời giờ sau 9h.",
+    cut: "✂️ Nếu trễ: Panorama dừng 15 phút thay vì 45 → bỏ Rừng thông → bỏ Quản Bạ. Tuyệt đối không chạy đèo sau 17:30.",
     stays: [],
     warnings: [
       "Sáng xem bản tin thời tiết hagiang.wiki — băng giá thì dời sau 9h",
       "Panorama chuyển từ ngày 2 sang — dừng đúng điểm, không dừng lốp giữa đèo",
-      "Đường vào Hảo Sá khó — chạy chậm, đi theo người dẫn; giờ ở làng tối đa 1 tiếng để kịp lịch"
+      "Chạy theo đúng làn QL4C đèo Mã Pí Lèng — xe tải container nhiều, không vượt trong cua"
     ],
     stops: [
       { c:[23.163847,105.408989], name:"Mèo Vạc — ăn sáng, trả phòng", time:"07:00–07:40", fee:"40–70k",
@@ -118,9 +121,7 @@ const DAYS = {
         desc:"Điểm nhìn xuống hẻm Nho Quế đẹp nhất — sáng quang trời thì lộng lẫy. Ghé thêm bia Đường Hạnh Phúc bên cạnh (miễn phí)." },
       { c:[23.27967,105.36078], name:"Đồng Văn — nghỉ/cà phê (tùy chọn)", time:"09:30–09:45", fee:"—",
         desc:"Đi qua ngày 2 rồi — dừng ngắn nếu muốn, hoặc chạy thẳng." },
-      { c:null, noPin:true, name:"🏘️ Làng Hảo Sá / Sảo Há — 'làng địa ngục'", time:"10:00–11:45", fee:"—",
-        dirQuery:"S%E1%BA%A3o%20H%C3%A1%20V%E1%BA%A7n%20Ch%E1%BA%A3i%20H%C3%A0%20Giang",
-        desc:"ĐÃ CHỐT vào lịch — làng người Mông ở xã Vần Chải, bối cảnh phim 'Tết ở làng địa ngục', cách Đồng Văn ~20km (đi và về ~40km). Đường vào khó: hỏi chủ homestay/người dẫn ở Đồng Văn trước khi đi, chạy chậm đoạn này. Đổi lại bỏ Rừng thông Yên Minh, trưa Yên Minh muộn ~1 tiếng." },
+
       { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + ăn trưa", time:"10:45–13:00", fee:"Miễn phí",
         desc:"Sườn đồi phủ thông — dừng chụp, ăn trưa Yên Minh Quán 4.7★ / Pachidua 4.9★." },
       { c:[23.049705,104.992655], name:"Quản Bạ — tùy chọn H'Mong Village / hồ Nặm Đăm", time:"14:00–15:30", fee:"Vé 50k",
