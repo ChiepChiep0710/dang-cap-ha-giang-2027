@@ -145,6 +145,7 @@ async function initIndexApp(mapId, listId, noteId){
     if(!keepBar) renderKmBar();
   }
   async function measure(stop, row){
+    if(!stop.c){ kmBar.innerHTML = '<span class="pick">⚠️ Điểm này chưa có tọa độ kiểm chứng — không đo được. Xem link Google Maps trong popup/mô tả.</span>'; return; }
     if(sel.a && sel.b) resetMeasure(true);
     const slot = !sel.a ? 'a' : (!sel.b ? 'b' : null);
     if(!slot) return;
@@ -213,7 +214,7 @@ async function initIndexApp(mapId, listId, noteId){
     const d = DAYS[n];
     list.innerHTML='';
     d.stops.forEach((s,i)=>makeStopEntry(map, list, s, i+1, d.color, n, measure));
-    const ok = await drawRoute(map, d.stops.map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+    const ok = await drawRoute(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
     document.getElementById(noteId).textContent = ok
       ? `✅ ${d.name} · ~${d.km}km · đường xế thực tế (OSRM/OpenStreetMap) — bấm điểm dừng để xem giờ, vé cửa và chỉ đường`
       : '⚠️ Không lấy được đường thật — đang hiển thị đường nối minh họa';
@@ -229,7 +230,7 @@ async function initIndexApp(mapId, listId, noteId){
       d.stops.forEach((s,i)=>{
         makeStopEntry(map, list, {...s, name:`[N${n}] ${s.name}`}, i+1, d.color, n, measure);
       });
-      await drawRoute(map, d.stops.map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+      await drawRoute(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
     }
     BUS.forEach(b=>{
       L.marker(b.c,{icon:busIcon()}).addTo(map).bindPopup(popupHtml(b, null),{maxWidth:320});
