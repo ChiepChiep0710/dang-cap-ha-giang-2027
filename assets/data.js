@@ -56,10 +56,10 @@ const DAYS = {
   },
   2: {
     name: "Ngày 2 · Chủ nhật, 10/1",
-    title: "Chợ phiên Đồng Văn → Cột cờ Lũng Cú → Mã Pí Lèng → thuyền Nho Quế → Mèo Vạc",
-    km: 113, color: "#4ade80",
-    constraint: "⚠️ Ràng buộc: không xuống thuyền trễ quá 15:30 (phải về Mèo Vạc trước tối). 10/1 trúng chợ phiên Đồng Văn — họp chủ nhật từ ~5h sáng.",
-    cut: "✂️ Cắt nếu trễ: Dinh Vương → rút thuyền còn 30 phút → bỏ Panorama (ngắm đèo từ bia Đường Hạnh Phúc miễn phí vẫn đẹp).",
+    title: "Lô Lô Chải (sáng thong thả) → Cột cờ → trưa sông Nho Quế → Mèo Vạc",
+    km: 62, color: "#2F7D4F",
+    constraint: "⚠️ Sáng tự do ở Lô Lô đến 8:30. Ràng buộc duy nhất: xuống bến thuyền trước 14:00. Ngày chỉ 62km — nhẹ nhất chuyến.",
+    cut: "✂️ Ngày 62km rất khó trễ. Nếu vẫn trễ: rút thuyền còn 30–45 phút, bỏ trưa trên sông, về Mèo Vạc nghỉ sớm.",
     stays: [
       {name:"Cao nguyên đá Homestay (Pả Vi)", rate:"4.8★ Google (263 review) + 9.4 Booking", price:"~300–450k/phòng · có ăn sáng · chủ đốt lửa sưởi cho khách lạnh · nhà hàng riêng (lợn cày, gà đồi, cá sông) → khuyến nghị #1",
        links:[
@@ -81,50 +81,46 @@ const DAYS = {
        ]}
     ],
     warnings: [
-      "TUYỆT ĐỐI không uống rượu ngô rồi lái xe (đường Sà Phìn–Lũng Cú quanh co)",
-      "Thắng cố: bát nhỏ thử trước, ăn với nước ấm, không nước đá",
-      "Trưa phố cổ Đồng Văn: Phong Vân Quán 4.8★, Thắng cố A Phủ, cháo ấu tẩu Mộc Miên (140 tổ 2, 40–50k)"
+      "Trưa trên sông không uống rượu bia rồi lái chiều — 3 xe đi cụm",
+      "Thuyền + trưa sông nên gọi đặt bàn trước (víp giờ 11:00–14:00 là đẹp nhất)",
+      "Chiều rảnh: nghỉ sớm ở Pả Vi để ngày 3 dài (165km) đỡ mệt"
     ],
     stops: [
-      { c:[23.27967,105.36078], name:"Chợ phiên Đồng Văn", time:"07:10–09:15", fee:"20–100k/bát thắng cố",
-        desc:"Họp chủ nhật từ ~5h. Thắng cố ngon nhất 9–10h sáng (hỏi 'ngựa hay bò', lần đầu xin 'nhiều thịt nạc, ít lòng'). Bánh cuốn 31B Phố Cổ (6:00–10:30), mèn mén." },
-      { c:[23.256492,105.262146], name:"Dinh thự họ Vương (nếu dời từ ngày 1)", time:"09:30–10:30", fee:"Vé 30k",
-        desc:"Nếu đã tham quan ngày 1 thì bỏ qua, chạy thẳng lên Cột cờ." },
-      { c:[23.3637,105.3162], name:"Cột cờ Lũng Cú", time:"10:45–11:45", fee:"Vé 40k",
-        desc:"Núi Rồng — biểu tượng cực Bắc. Leo bậc lên cột cờ, ngắm bản làng xung quanh. (Cột cờ không phải điểm cực Bắc địa lý.)" },
-      { c:[23.364369,105.3098405], name:"Lô Lô Chải — ăn trưa + đi bộ làng", time:"11:45–12:45", fee:"—",
-        desc:"Lần cuối đi bộ: nhà trình tường, nghề dệt vải lanh, vẽ ong sáp. XIN PHÉP trước khi chụp người dân." },
-      { c:[23.227154,105.417831], name:"Mã Pí Lèng Panorama", time:"13:00–14:15", fee:"Vé 30k",
-        desc:"Điểm nhìn từ sườn đèo xuống sông Nho Quế và vách núi — góc chụp rộng đẹp nhất; có quán café tại điểm." },
-      { c:[23.224042596324992,105.44184691914741], name:"⛵ Bến thuyền hẻm Tu Sản — sông Nho Quế", time:"14:15–16:00", fee:"Vé 150k · ĐẶT TRƯỚC",
-        desc:"Thuyền ~1h qua hẻm Tu Sản. Hỏi lịch chạy thuyền + lối xuống bến tại chỗ; ăn nhẹ trên bến." },
-      { c:[23.163847,105.408989], name:"🏡 Mèo Vạc — NGỦ ĐÊM 2", time:"16:30", fee:"~300–450k/phòng",
-        desc:"Cao nguyên đá Homestay (Pả Vi, 4.8★/263 + 9.4 Booking — khuyến nghị) / Tuấn Hưng / Pả Vi. Tối: Adventure Restaurant · Đông Bắc — Thắng Cố Ngựa (81 tổ 2, 0828 128 222) · Dũng Hải (tổ 4, 0987 524 182)." }
+      { c:[23.364369,105.3098405], name:"🏡 Lô Lô Chải — buổi sáng thong thả", time:"06:30–08:30", fee:"—",
+        desc:"Ăn sáng tại homestay, đi bộ làng lúc sương sớm đẹp nhất: nhà trình tường, nghề dệt vải lanh, vẽ ong sáp (xin phép trước khi chụp). 8:30 trả phòng, xuất phát." },
+      { c:[23.3637,105.3162], name:"Cột cờ Lũng Cú", time:"08:35–09:30", fee:"Vé 40k",
+        desc:"Cách làng 900m — lên ngắm rồi mới đi, không mất đường nào." },
+      { c:[23.224042596324992,105.44184691914741], name:"⛵ Bến thuyền hẻm Tu Sản + ăn trưa trên sông Nho Quế", time:"11:00–14:00", fee:"Vé thuyền 150k · ĐẶT TRƯỚC",
+        desc:"~1h30 chạy qua Đồng Văn, qua đèo Mã Pí Lèng xuống sông. Đi thuyền ~1h rồi trưa cá sông tại quán trên bến — bữa đẹp nhất chuyến." },
+      { c:[23.163847,105.408989], name:"🏡 Mèo Vạc — NGỦ ĐÊM 2, nghỉ sớm", time:"15:30", fee:"~300–450k/phòng",
+        desc:"Cao nguyên đá Homestay (Pả Vi) / Tuấn Hưng / Pả Vi. Chiều rảnh: Dốc chữ M (~30km) hoặc làng Pả Vi, café — không bắt buộc." }
     ]
   },
   3: {
     name: "Ngày 3 · Thứ 2, 11/1",
-    title: "Dốc chữ M → Mậu Duệ → Yên Minh → Km0",
-    km: 147, color: "#60a5fa",
-    constraint: "⚠️ Ràng buộc: Km0 trước 17:30 → trả xe → ăn tối → xe đêm 20:30–21:00 về Hà Nội. Ngày dư quỹ ~1,5 tiếng dự phòng sương mù/băng.",
-    cut: "✂️ Nếu sáng 11/1 cảnh báo băng giá → dời giờ xuất phát sau 9h, bỏ Dốc chữ M. Không bám xe quá gần trong sương.",
+    title: "Mèo Vạc → Mã Pí Lèng Panorama (trên đường về) → Yên Minh → Km0",
+    km: 165, color: "#3B6EA5",
+    constraint: "⚠️ Ngày dài hơn trước (165km) nhưng toàn đường nhựa lớn. Km0 trước 17:30. Có sương mù/băng → dời giờ sau 9h.",
+    cut: "✂️ Cắt nếu trễ: Panorama dừng 15 phút thay vì 45 → bỏ Rừng thông → bỏ H'Mong Village. Tuyệt đối không chạy đèo sau 17:30.",
     stays: [],
     warnings: [
-      "Sáng xem bản tin thời tiết mỗi giờ trên hagiang.wiki trước khi lên xe",
-      "Không chạy đèo sau 17:30 — nắng tắt sớm mùa đông",
-      "Về theo Yên Minh → Quản Bạ, KHÔNG đi đoạn xấu Mậu Duệ → Du Già (wiki cảnh báo người mới không đi)"
+      "Sáng xem bản tin thời tiết hagiang.wiki — băng giá thì dời sau 9h",
+      "Panorama chuyển từ ngày 2 sang — dừng đúng điểm, không dừng lốp giữa đèo",
+      "Bỏ trọn đoạn xấu Mậu Duệ → Du Già; đi QL4C qua đèo về Đồng Văn → Yên Minh"
     ],
     stops: [
       { c:[23.163847,105.408989], name:"Mèo Vạc — ăn sáng, trả phòng", time:"07:00–07:40", fee:"40–70k",
-        desc:"Pome Quán (phở sáng chuẩn vị). Nếu đúng phiên chợ Mèo Vạc thì ghé trước khi đi." },
-      { c:[23.1046625,105.260078125], name:"Dốc chữ M (TL176, Lũng Phìn)", time:"08:00–08:45", fee:"Miễn phí",
-        desc:"Cung đường uốn lượn chữ M trên sườn núi — chụp ảnh, xác nhận chỗ dừng an toàn." },
-      { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + cà phê", time:"10:30–11:30", fee:"Miễn phí",
-        desc:"Sườn đồi phủ thông dọc cung đường. Qua Mậu Duệ về theo Yên Minh — tránh trọn đoạn đường xấu Mậu Duệ–Du Già." },
-      { c:[23.049705,104.992655], name:"Quản Bạ — ăn trưa (tùy chọn)", time:"12:00–13:30", fee:"Vé H'Mong Village 50k",
-        desc:"Trưa Tam Sơn/Quản Bạ. Tùy chọn: H'Mong Village Resort (bể bơi tràn) hoặc hồ Nặm Đăm. Sau đó về QL4C qua Tam Sơn." },
+        desc:"Pome Quán (phở sáng chuẩn vị). Đổ xăng đầy trước khi lên đèo." },
+      { c:[23.227154,105.417831], name:"Mã Pí Lèng Panorama — trên đường về", time:"08:15–09:00", fee:"Vé 30k",
+        desc:"Điểm nhìn xuống hẻm Nho Quế đẹp nhất — sáng quang trời thì lộng lẫy. Ghé thêm bia Đường Hạnh Phúc bên cạnh (miễn phí)." },
+      { c:[23.27967,105.36078], name:"Đồng Văn — nghỉ/cà phê (tùy chọn)", time:"09:45–10:15", fee:"—",
+        desc:"Đi qua ngày 2 rồi — dừng ngắn nếu muốn, hoặc chạy thẳng theo QL4C về Yên Minh." },
+      { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + ăn trưa", time:"11:00–13:00", fee:"Miễn phí",
+        desc:"Sườn đồi phủ thông — dừng chụp, ăn trưa Yên Minh Quán 4.7★ / Pachidua 4.9★." },
+      { c:[23.049705,104.992655], name:"Quản Bạ — tùy chọn H'Mong Village / hồ Nặm Đăm", time:"14:00–15:30", fee:"Vé 50k",
+        desc:"Bể bơi tràn nhìn thung lũng, hoặc hồ Nặm Đăm. Sau đó QL4C qua Tam Sơn về Hà Giang." },
       { c:[22.827437,104.984188], name:"🏁 Km0 — trả xe, ăn tối, xe đêm", time:"16:30–21:00", fee:"Vé xe đêm 300–350k",
-        desc:"16:30–17:30 trả xe, lấy balo. 18:00 ăn tối: Cháo ấu tẩu Ngân Hà (175 Trần Hưng Đạo, từ 18:00 — xác nhận địa chỉ 175/161 trước khi đi) / Cháo ấu tẩu Hương (171 THĐ). 20:30–21:00 lên xe đêm: Bằng Phấn 21:00 · Ngọc Cường limousine 350k · Quang Tuyến 21:00." }
+        desc:"16:30–17:30 trả xe. 18:00 ăn tối: Cháo ấu tẩu Ngân Hà (175 Trần Hưng Đạo, từ 18:00). 20:30–21:00 lên xe đêm: Bằng Phấn 21:00 · Ngọc Cường limousine 350k · Quang Tuyến 21:00." }
     ]
   }
 };
