@@ -101,15 +101,15 @@ const DAYS = {
   },
   3: {
     name: "Ngày 3 · Thứ 2, 11/1",
-    title: "Mèo Vạc → Mã Pí Lèng Panorama (trên đường về) → Yên Minh → Km0",
-    km: 165, color: "#3B6EA5",
-    constraint: "⚠️ Ngày dài hơn trước (165km) nhưng toàn đường nhựa lớn. Km0 trước 17:30. Có sương mù/băng → dời giờ sau 9h.",
-    cut: "✂️ Cắt nếu trễ: Panorama dừng 15 phút thay vì 45 → bỏ Rừng thông → bỏ H'Mong Village. Tuyệt đối không chạy đèo sau 17:30.",
+    title: "Mèo Vạc → Mã Pí Lèng Panorama → Hảo Sá → Yên Minh → Km0",
+    km: 205, color: "#3B6EA5",
+    constraint: "⚠️ Ngày dài nhất hiện tại (~205km gồm cả Hảo Sá) — toàn đường nhựa lớn trừ đường vào Hảo Sá. Km0 trước 17:30. Có sương mù/băng → dời giờ sau 9h.",
+    cut: "✂️ Nếu trễ: Hảo Sá là điểm đầu tiên phải bỏ (đường vào khó) → Panorama dừng 15 phút thay vì 45 → bỏ Quản Bạ. Tuyệt đối không chạy đèo sau 17:30.",
     stays: [],
     warnings: [
       "Sáng xem bản tin thời tiết hagiang.wiki — băng giá thì dời sau 9h",
       "Panorama chuyển từ ngày 2 sang — dừng đúng điểm, không dừng lốp giữa đèo",
-      "Bỏ trọn đoạn xấu Mậu Duệ → Du Già; đi QL4C qua đèo về Đồng Văn → Yên Minh"
+      "Đường vào Hảo Sá khó — chạy chậm, đi theo người dẫn; giờ ở làng tối đa 1 tiếng để kịp lịch"
     ],
     stops: [
       { c:[23.163847,105.408989], name:"Mèo Vạc — ăn sáng, trả phòng", time:"07:00–07:40", fee:"40–70k",
@@ -118,9 +118,9 @@ const DAYS = {
         desc:"Điểm nhìn xuống hẻm Nho Quế đẹp nhất — sáng quang trời thì lộng lẫy. Ghé thêm bia Đường Hạnh Phúc bên cạnh (miễn phí)." },
       { c:[23.27967,105.36078], name:"Đồng Văn — nghỉ/cà phê (tùy chọn)", time:"09:30–09:45", fee:"—",
         desc:"Đi qua ngày 2 rồi — dừng ngắn nếu muốn, hoặc chạy thẳng." },
-      { c:null, noPin:true, name:"🏘️ Làng Hảo Sá / Sảo Há — 'làng địa ngục' (tùy chọn)", time:"10:00–11:45", fee:"—",
+      { c:null, noPin:true, name:"🏘️ Làng Hảo Sá / Sảo Há — 'làng địa ngục'", time:"10:00–11:45", fee:"—",
         dirQuery:"S%E1%BA%A3o%20H%C3%A1%20V%E1%BA%A7n%20Ch%E1%BA%A3i%20H%C3%A0%20Giang",
-        desc:"Làng người Mông ở xã Vần Chải, bối cảnh phim 'Tết ở làng địa ngục' — cách Đồng Văn ~20km, đường vào khó. CHƯA có tọa độ kiểm chứng trên map: hỏi chủ homestay/người dẫn ở Đồng Văn hoặc Yên Minh trước khi đi. Nếu đi → bỏ Rừng thông, trưa Yên Minh muộn 1 tiếng." },
+        desc:"ĐÃ CHỐT vào lịch — làng người Mông ở xã Vần Chải, bối cảnh phim 'Tết ở làng địa ngục', cách Đồng Văn ~20km (đi và về ~40km). Đường vào khó: hỏi chủ homestay/người dẫn ở Đồng Văn trước khi đi, chạy chậm đoạn này. Đổi lại bỏ Rừng thông Yên Minh, trưa Yên Minh muộn ~1 tiếng." },
       { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + ăn trưa", time:"10:45–13:00", fee:"Miễn phí",
         desc:"Sườn đồi phủ thông — dừng chụp, ăn trưa Yên Minh Quán 4.7★ / Pachidua 4.9★." },
       { c:[23.049705,104.992655], name:"Quản Bạ — tùy chọn H'Mong Village / hồ Nặm Đăm", time:"14:00–15:30", fee:"Vé 50k",
