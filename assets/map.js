@@ -24,6 +24,12 @@ function copyCoords(lat,lng,btn){
 function numIcon(n,color){
   return L.divIcon({className:'', html:`<div class="num-pin" style="background:${color}">${n}</div>`, iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-14]});
 }
+function haversine(a, b){ // [lng,lat]
+  const toR = d=>d*Math.PI/180;
+  const dLat = toR(b[1]-a[1]), dLng = toR(b[0]-a[0]);
+  const s = Math.sin(dLat/2)**2 + Math.cos(toR(a[1]))*Math.cos(toR(b[1]))*Math.sin(dLng/2)**2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
+}
 function busIcon(){
   return L.divIcon({className:'', html:`<div class="num-pin bus-pin">🚌</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
 }
@@ -46,17 +52,18 @@ async function fetchRoute(coords, signal){
   }
   return null;
 }
-async function drawRoute(map, coords, color, label){
+async function drawRoute2(map, coords, color, label){
   const cs = coords.map(c=>c[1]+','+c[0]).join(';');
   const route = await fetchRoute(cs);
   if(route){
     L.geoJSON(route.geometry,{style:{color,weight:5,opacity:.85}})
       .bindTooltip(label,{sticky:true}).addTo(map);
-    return true;
+    return {ok:true, geometry: route.geometry, distance: route.distance, duration: route.duration};
   }
   L.polyline(coords,{color,weight:4,opacity:.85,dashArray:'6 6'}).addTo(map).bindTooltip(label,{sticky:true});
-  return false;
+  return {ok:false};
 }
+const drawRoute = drawRoute2; // tương thích tên cũ
 
 function makeStopEntry(map, list, stop, n, color, dayNum, measure){
   const m = stop.noPin ? null : L.marker(stop.c,{icon:numIcon(n,color)}).addTo(map);
@@ -172,18 +179,39 @@ async function initIndexApp(mapId, listId, noteId){
     if(!(sel.a && sel.b)) return;
     kmBar.innerHTML = kmText() + ' <span class="pick">⏳ đang đo…</span>';
     try{
-      const cs = [sel.a.c, sel.b.c].map(c=>c[1]+','+c[0]).join(';');
-      const route = await fetchRoute(cs);
-      if(!route) throw new Error('no route');
-      const km = (route.distance/1000).toFixed(1);
-      const min = Math.round(route.duration/60);
+      let km, min, mid, measureCoords;
+      const R = window.__currentRoute;
+      const nearest = (pt) => {
+        const cs = R.geometry.coordinates; let bi=0, bd=Infinity;
+        cs.forEach((c,i)=>{ const dx=c[0]-pt[1], dy=c[1]-pt[0]; const d=dx*dx+dy*dy; if(d<bd){bd=d; bi=i;} });
+        return bd < 0.0004 ? bi : -1; // gần hơn ~630m tính là nằm trên tuyến
+      };
+      if(R){
+        const ia = nearest(sel.a.c), ib = nearest(sel.b.c);
+        if(ia>=0 && ib>=0 && ia!==ib){
+          const cs = R.geometry.coordinates;
+          const seg = cs.slice(Math.min(ia,ib), Math.max(ia,ib)+1);
+          let segLen = 0; for(let i=1;i<seg.length;i++){ segLen += haversine(seg[i-1], seg[i]); }
+          km = (segLen/1000).toFixed(1); // km thực theo line lộ trình
+          min = Math.round(R.duration * segLen / R.distance / 60); // duration là giây
+          measureCoords = seg;
+          mid = seg[Math.floor(seg.length/2)];
+        }
+      }
+      if(km === undefined){
+        const cs = [sel.a.c, sel.b.c].map(c=>c[1]+','+c[0]).join(';');
+        const route = await fetchRoute(cs);
+        if(!route) throw new Error('no route');
+        km = (route.distance/1000).toFixed(1);
+        min = Math.round(route.duration/60);
+        mid = route.geometry.coordinates[Math.floor(route.geometry.coordinates.length/2)];
+      }
       const h = Math.floor(min/60), mm = min%60;
       const dur = h? `${h}h${String(mm).padStart(2,'0')}` : `${mm} phút`;
       // vẽ đường đo
-      L.geoJSON(route.geometry,{style:{color:'#9333ea',weight:4,opacity:.9,dashArray:'8 6'}}).addTo(measureLayer);
+      L.geoJSON({type:'LineString',coordinates: measureCoords},{style:{color:'#9333ea',weight:4,opacity:.9,dashArray:'8 6'}}).addTo(measureLayer);
       // popup số km ngay giữa tuyến trên bản đồ
-      const coords = route.geometry.coordinates;
-      const mid = coords[Math.floor(coords.length/2)]; // [lng,lat]
+      const coords = measureCoords;
       const kmIcon = L.divIcon({className:'', html:`<div class="km-badge">🛣️ ${km} km · ~${dur}</div>`, iconSize:[10,10], iconAnchor:[0,0]});
       const kmMarker = L.marker([mid[1],mid[0]],{icon:kmIcon}).addTo(measureLayer);
       kmMarker.bindPopup(`<b>🛣️ ${km} km</b><br><span style="color:#666">${sel.a.name} → ${sel.b.name}<br>Xe máy ~${dur} (OSRM)</span>`).openPopup();
@@ -225,7 +253,9 @@ async function initIndexApp(mapId, listId, noteId){
     const d = DAYS[n];
     list.innerHTML='';
     d.stops.forEach((s,i)=>makeStopEntry(map, list, s, i+1, d.color, n, measure));
-    const ok = await drawRoute(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+    const drawn = await drawRoute2(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+    const ok = drawn.ok;
+    window.__currentRoute = drawn.ok ? {geometry: drawn.geometry, distance: drawn.distance, duration: drawn.duration, coords: d.stops.filter(s=>s.c)} : null;
     document.getElementById(noteId).textContent = ok
       ? `✅ ${d.name} · ~${d.km}km · đường xế thực tế (OSRM/OpenStreetMap) — bấm điểm dừng để xem giờ, vé cửa và chỉ đường`
       : '⚠️ Không lấy được đường thật — đang hiển thị đường nối minh họa';
@@ -241,7 +271,8 @@ async function initIndexApp(mapId, listId, noteId){
       d.stops.forEach((s,i)=>{
         makeStopEntry(map, list, {...s, name:`[N${n}] ${s.name}`}, i+1, d.color, n, measure);
       });
-      await drawRoute(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+      await drawRoute2(map, d.stops.filter(s=>s.c).map(s=>s.c), d.color, `${d.name} · ~${d.km}km`);
+      window.__currentRoute = null;
     }
     BUS.forEach(b=>{
       L.marker(b.c,{icon:busIcon()}).addTo(map).bindPopup(popupHtml(b, null),{maxWidth:320});
