@@ -115,14 +115,14 @@ const DAYS = {
       "Chạy theo đúng làn QL4C đèo Mã Pí Lèng — xe tải container nhiều, không vượt trong cua"
     ],
     stops: [
-      { c:[23.163847,105.408989], name:"Mèo Vạc — ăn sáng, trả phòng", time:"07:00–07:40", fee:"40–70k",
-        desc:"Pome Quán (phở sáng chuẩn vị). Đổ xăng đầy trước khi lên đèo." },
-      { c:[23.227154,105.417831], name:"Mã Pí Lèng Panorama — trên đường về", time:"08:15–09:00", fee:"Vé 30k",
+      { c:[23.163847,105.408989], name:"Chợ dân sinh Mèo Vạc — ăn sáng, dạo chợ", time:"07:00–07:55", fee:"30–70k",
+        desc:"Phiên lớn của Mèo Vạc họp sáng CHỦ NHẬT (nhóm đang ở Lô Lô nên lỡ) — thứ Hai chỉ chợ dân sinh: vẫn lắt léo người Mông bán thổ cẩm, lạp xưởng, rượu ngô, mèn mén gói sẵn — dạo 15 phút rất vui. Ăn sáng: quán phở Pome Quán hoặc hỏi chạ quán thắng cố/đặc sản trong chợ; không uống rượu trước khi lái. Đổ xăng đầy trước khi lên đèo." },
+      { c:[23.227154,105.417831], name:"Mã Pí Lèng Panorama — trên đường về", time:"08:25–09:10", fee:"Vé 30k",
         desc:"Điểm nhìn xuống hẻm Nho Quế đẹp nhất — sáng quang trời thì lộng lẫy. Ghé thêm bia Đường Hạnh Phúc bên cạnh (miễn phí)." },
-      { c:[23.27967,105.36078], name:"Đồng Văn — nghỉ/cà phê (tùy chọn)", time:"09:30–09:45", fee:"—",
+      { c:[23.27967,105.36078], name:"Đồng Văn — nghỉ/cà phê (tùy chọn)", time:"09:40–10:00", fee:"—",
         desc:"Đi qua ngày 2 rồi — dừng ngắn nếu muốn, hoặc chạy thẳng." },
 
-      { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + ăn trưa", time:"10:45–13:00", fee:"Miễn phí",
+      { c:[23.116111,105.140278], name:"Rừng thông Yên Minh + ăn trưa", time:"11:00–13:00", fee:"Miễn phí",
         desc:"Sườn đồi phủ thông — dừng chụp, ăn trưa Yên Minh Quán 4.7★ / Pachidua 4.9★." },
       { c:[23.049705,104.992655], name:"Quản Bạ — tùy chọn H'Mong Village / hồ Nặm Đăm", time:"14:00–15:30", fee:"Vé 50k",
         desc:"Bể bơi tràn nhìn thung lũng, hoặc hồ Nặm Đăm. Sau đó QL4C qua Tam Sơn về Hà Giang." },
