@@ -28,21 +28,34 @@ function busIcon(){
   return L.divIcon({className:'', html:`<div class="num-pin bus-pin">🚌</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
 }
 
+// Nhiều router dự phòng — OSRM demo hay rate-limit giờ cao điểm
+const ROUTERS = [
+  'https://router.project-osrm.org/route/v1/driving/',
+  'https://routing.openstreetmap.de/routed-car/route/v1/driving/'
+];
+async function fetchRoute(coords, signal){
+  for(const base of ROUTERS){
+    try{
+      const ctl = new AbortController();
+      const to = setTimeout(()=>ctl.abort(), 8000);
+      const r = await fetch(`${base}${coords}?overview=full&geometries=geojson`, {signal: ctl.signal});
+      clearTimeout(to);
+      const j = await r.json();
+      if(j.code==='Ok' && j.routes && j.routes[0]) return j.routes[0];
+    }catch(e){ /* thử router kế tiếp */ }
+  }
+  return null;
+}
 async function drawRoute(map, coords, color, label){
   const cs = coords.map(c=>c[1]+','+c[0]).join(';');
-  try{
-    const r = await fetch(`${OSRM}${cs}?overview=full&geometries=geojson`);
-    const j = await r.json();
-    if(j.code==='Ok' && j.routes && j.routes[0]){
-      L.geoJSON(j.routes[0].geometry,{style:{color,weight:5,opacity:.85}})
-        .bindTooltip(label,{sticky:true}).addTo(map);
-      return true;
-    }
-    throw new Error(j.code);
-  }catch(e){
-    L.polyline(coords,{color,weight:4,opacity:.85,dashArray:'6 6'}).addTo(map).bindTooltip(label,{sticky:true});
-    return false;
+  const route = await fetchRoute(cs);
+  if(route){
+    L.geoJSON(route.geometry,{style:{color,weight:5,opacity:.85}})
+      .bindTooltip(label,{sticky:true}).addTo(map);
+    return true;
   }
+  L.polyline(coords,{color,weight:4,opacity:.85,dashArray:'6 6'}).addTo(map).bindTooltip(label,{sticky:true});
+  return false;
 }
 
 function makeStopEntry(map, list, stop, n, color, dayNum, measure){
@@ -160,10 +173,8 @@ async function initIndexApp(mapId, listId, noteId){
     kmBar.innerHTML = kmText() + ' <span class="pick">⏳ đang đo…</span>';
     try{
       const cs = [sel.a.c, sel.b.c].map(c=>c[1]+','+c[0]).join(';');
-      const r = await fetch(`${OSRM}${cs}?overview=full&geometries=geojson`);
-      const j = await r.json();
-      if(!(j.code==='Ok' && j.routes?.[0])) throw new Error(j.code);
-      const route = j.routes[0];
+      const route = await fetchRoute(cs);
+      if(!route) throw new Error('no route');
       const km = (route.distance/1000).toFixed(1);
       const min = Math.round(route.duration/60);
       const h = Math.floor(min/60), mm = min%60;
