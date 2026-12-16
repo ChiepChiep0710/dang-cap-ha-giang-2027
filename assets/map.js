@@ -3,7 +3,9 @@
 const OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 
 function popupHtml(stop, dayNum){
-  const dir = `https://www.google.com/maps/dir/?api=1&destination=${stop.c[0]},${stop.c[1]}&travelmode=driving`;
+  const dir = stop.dirQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${stop.dirQuery}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${stop.c[0]},${stop.c[1]}&travelmode=driving`;
   const more = dayNum ? `<div class="pp-more"><a href="#" onclick="selectDay(${dayNum});return false;">→ Xem chi tiết ${DAYS[dayNum].name}</a></div>` : '';
   return `<div class="pp"><b>${stop.name}</b>
     <div class="pp-time">${stop.time} · ${stop.fee}</div>
@@ -44,8 +46,8 @@ async function drawRoute(map, coords, color, label){
 }
 
 function makeStopEntry(map, list, stop, n, color, dayNum, measure){
-  const m = L.marker(stop.c,{icon:numIcon(n,color)}).addTo(map);
-  m.bindPopup(popupHtml(stop, dayNum),{maxWidth:320});
+  const m = stop.noPin ? null : L.marker(stop.c,{icon:numIcon(n,color)}).addTo(map);
+  if(m) m.bindPopup(popupHtml(stop, dayNum),{maxWidth:320});
   const row = document.createElement('div');
   row.className='stop-row';
   row.innerHTML=`<span class="stop-num" style="background:${color}">${n}</span>
@@ -55,10 +57,9 @@ function makeStopEntry(map, list, stop, n, color, dayNum, measure){
     if(e.target.classList.contains('measure-btn')) return;
     list.querySelectorAll('.stop-row').forEach(r=>r.classList.remove('active'));
     row.classList.add('active');
-    map.flyTo(stop.c, 13, {duration:.8});
-    m.openPopup();
+    if(m){ map.flyTo(stop.c, 13, {duration:.8}); m.openPopup(); }
   });
-  m.on('click',()=>{
+  if(m) m.on('click',()=>{
     if(window.__measureMode){ measure({name:stop.name, c:stop.c}); return; }
     list.querySelectorAll('.stop-row').forEach(r=>r.classList.remove('active'));
     row.classList.add('active');
@@ -216,7 +217,7 @@ async function initIndexApp(mapId, listId, noteId){
     document.getElementById(noteId).textContent = ok
       ? `✅ ${d.name} · ~${d.km}km · đường xế thực tế (OSRM/OpenStreetMap) — bấm điểm dừng để xem giờ, vé cửa và chỉ đường`
       : '⚠️ Không lấy được đường thật — đang hiển thị đường nối minh họa';
-    map.fitBounds(L.latLngBounds(d.stops.map(s=>s.c)).pad(0.15));
+    map.fitBounds(L.latLngBounds(d.stops.filter(s=>s.c).map(s=>s.c)).pad(0.15));
     renderDayPanel(n);
   }
 
